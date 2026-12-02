@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<!-- The rules window. rules-snapshot.png is a REAL render (`Lowgear --snapshot`), taken while two
+     made-up dev servers ran (see README.md); this page only adds the window's title bar around it.
+     Render: node render.mjs rules.html ../rules.png 1600 auto -->
+<link rel="stylesheet" href="base.css">
+<style>
+  body { width: 1600px; padding: 84px 88px 96px; background: radial-gradient(1000px 520px at 50% 75%, #1b2233 0%, transparent 70%), var(--bg); }
+  h1 { font-size: 60px; line-height: 1.04; letter-spacing: -.02em; font-weight: 700; margin: 18px 0 14px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .sub { font-size: 26px; line-height: 1.4; color: var(--muted); max-width: 1300px; }
+  .win { margin: 56px auto 0; width: 1312px; border-radius: 16px; overflow: hidden; background: #2b2b2b;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.12), 0 30px 80px rgba(0,0,0,.6); }
+  .bar { height: 44px; display: flex; align-items: center; position: relative; border-bottom: 1px solid #1c1c1c; background: #323234;
+    font: 600 18px -apple-system, system-ui, sans-serif; color: rgba(255,255,255,.82); justify-content: center; }
+  .lights { position: absolute; left: 20px; top: 14px; display: flex; gap: 12px; }
+  .lights i { width: 16px; height: 16px; border-radius: 50%; display: block; }
+  .win img { display: block; width: 1312px; }   /* 820 × 560 pt, drawn at 2× → 1.6 card px per point */
+</style>
+</head>
+<body>
+  <div class="kicker">Lowgear · rules</div>
+  <h1>Each rule shows <em>what it matches now.</em></h1>
+  <div class="sub">A rule is a regular expression over the command line, name or path, and can take the process’s children with it. Profiles group rules, and one can apply only on battery.</div>
+  <div class="win">
+    <div class="bar"><div class="lights"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>Lowgear Rules</div>
+    <img src="rules-snapshot.png" alt="">
+  </div>
+<script type="module">
+  await document.fonts.ready;
+  await Promise.all([...document.images].map((i) => i.decode()));
+  window.__ready = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Lowgear</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#34343a"/><stop offset="1" stop-color="#24242a"/>
+    </linearGradient>
+    <filter id="drop" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#000" flood-opacity=".35"/>
+    </filter>
+  </defs>
+  <!-- the macOS icon grid: an 824 px tile centred on the 1024 canvas -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#tile)" stroke="#45454d" stroke-width="12" filter="url(#drop)"/>
+  <!-- body (tail, belly, neck, legs, head) in the family's grey -->
+  <g fill="none" stroke="#b4b4bf" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M222 664 L256 644 H756 Q800 644 812 600" stroke-width="52"/>
+    <path d="M344 672v42M664 672v42" stroke-width="72"/>
+  </g>
+  <circle cx="824" cy="560" r="58" fill="#b4b4bf"/>
+  <circle cx="840" cy="546" r="11" fill="#26262b"/>
+  <!-- shell: a gauge whose needle rests at the low end, in the family's blue -->
+  <path d="M254 620 A250 246 0 0 1 754 620 Z" fill="#9fb8e8" fill-opacity=".14"/>
+  <path d="M254 620 A250 246 0 0 1 754 620" fill="none" stroke="#9fb8e8" stroke-width="64" stroke-linecap="round"/>
+  <g stroke="#9fb8e8" stroke-width="24" stroke-linecap="round" opacity=".6">
+    <path d="M359 581L324 572M412 502L390 473M504 470V434M596 502L619 473M649 581L684 572"/>
+  </g>
+  <path d="M504 620 L400 560" stroke="#9fb8e8" stroke-width="32" stroke-linecap="round"/>
+  <circle cx="504" cy="620" r="30" fill="#9fb8e8"/>
+</svg>

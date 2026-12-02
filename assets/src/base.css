@@ -1,0 +1,15 @@
+@font-face { font-family: Geist; src: url(fonts/geist-sans-latin-400-normal.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: Geist; src: url(fonts/geist-sans-latin-500-normal.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: Geist; src: url(fonts/geist-sans-latin-600-normal.woff2) format("woff2"); font-weight: 600; }
+@font-face { font-family: Geist; src: url(fonts/geist-sans-latin-700-normal.woff2) format("woff2"); font-weight: 700; }
+@font-face { font-family: JBM; src: url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: JBM; src: url(fonts/jetbrains-mono-latin-600-normal.woff2) format("woff2"); font-weight: 600; }
+:root {
+  --bg: #111114; --fg: #ececf1; --muted: #b4b4bf; --dim: #8a8a96;
+  --accent: #9fb8e8;      /* the icon's blue */
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: Geist, system-ui, sans-serif; }
+.kicker { font: 600 22px JBM, ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+/* an SF Symbol drawn by symbols.swift as a white template, tinted with currentColor */
+.sym { display: inline-block; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; vertical-align: middle; }

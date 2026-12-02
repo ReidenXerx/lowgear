@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<!-- The README preview. A MOCK, not a screenshot: the menu bar panel drawn in HTML, laid out as
+     Sources/Lowgear/MenuView.swift lays it out (sizes in points, shown at 1.75×). The processes, paths
+     and numbers are made up. Render: node render.mjs preview.html ../../preview.png 1600 1000 -->
+<link rel="stylesheet" href="base.css">
+<style>
+  body { width: 1600px; height: 1000px; overflow: hidden; position: relative;
+    background: radial-gradient(900px 600px at 78% 30%, #1b2233 0%, transparent 70%), var(--bg); }
+  .copy { position: absolute; left: 88px; top: 150px; width: 620px; }
+  h1 { font-size: 72px; line-height: 1.02; letter-spacing: -.025em; font-weight: 700; margin: 22px 0 26px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .sub { font-size: 27px; line-height: 1.42; color: var(--muted); }
+  .legend { margin-top: 44px; display: grid; gap: 18px; font-size: 22px; color: var(--muted); }
+  .legend div { display: flex; align-items: center; gap: 16px; }
+  .legend .sym { color: var(--fg); width: 40px; height: 24px; flex: none; }
+  .legend b { color: var(--fg); font-weight: 600; }
+
+  /* the desktop: a crop of the screen's top right, bleeding off the card's right and bottom edges */
+  .screen { position: absolute; left: 440px; top: 41px;   /* points: 770, 72 px on the card */ border-radius: 22px 0 0 0; overflow: hidden;
+    border: 1px solid #2c2f3a; zoom: 1.75;  /* everything inside is in macOS points */
+    background: linear-gradient(160deg, #263453 0%, #1a2136 38%, #121520 100%); }
+  .screen { width: 475px; height: 560px; }
+  .menubar { height: 24px; display: flex; justify-content: flex-end; align-items: center; gap: 4px; padding: 0 10px;
+    background: rgba(18, 22, 34, .55); backdrop-filter: blur(20px);
+    font: 13px -apple-system, system-ui, sans-serif; color: rgba(255,255,255,.92); }
+  .mb { height: 22px; padding: 0 7px; display: flex; align-items: center; gap: 3px; border-radius: 5px; }
+  .mb.open { background: rgba(255,255,255,.22); }
+  .mb .sym { height: 13px; }
+
+  /* MenuView: .padding(12), .frame(width: 360), VStack spacing 10 */
+  .panel { position: absolute; top: 29px; left: var(--panel-left, 40px); width: 360px; padding: 12px; border-radius: 11px;
+    background: rgba(38, 38, 42, .86); backdrop-filter: blur(30px) saturate(1.4);
+    box-shadow: 0 0 0 .5px rgba(0,0,0,.8), inset 0 0 0 .5px rgba(255,255,255,.16), 0 18px 50px rgba(0,0,0,.55);
+    font: 13px -apple-system, system-ui, sans-serif; color: rgba(255,255,255,.86); display: flex; flex-direction: column; gap: 10px; }
+  .sec { color: rgba(255,255,255,.5); font-size: 10px; }   /* .caption .secondary */
+  .hr { height: 1px; background: rgba(255,255,255,.1); }
+  .head { display: flex; align-items: flex-start; }
+  .head .t { font-weight: 700; font-size: 13px; }
+  .head .s { font-size: 10px; color: rgba(255,255,255,.5); margin-top: 2px; }
+  .grow { flex: 1; }
+  .list { display: flex; flex-direction: column; gap: 4px; }
+  .row { display: flex; align-items: center; gap: 8px; }
+  .row .l { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .row .n { display: flex; align-items: baseline; gap: 6px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+  .row .why { font-size: 10px; font-weight: 400; color: rgba(255,255,255,.5); }
+  .row .cmd { font: 10px ui-monospace, monospace; color: rgba(255,255,255,.27); white-space: nowrap; overflow: hidden; }
+  .row .cpu { width: 38px; text-align: right; font-size: 10px; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.5); }
+  .row .cpu.hot { color: #ff9f0a; }
+  .row .act { width: 22px; display: flex; justify-content: center; color: rgba(255,255,255,.78); }
+  .row .act .sym { height: 14px; width: 22px; }
+  .sw { width: 26px; height: 15px; border-radius: 8px; background: rgba(255,255,255,.18); position: relative; flex: none; }
+  .sw::after { content: ""; position: absolute; top: 1.5px; left: 1.5px; width: 12px; height: 12px; border-radius: 50%; background: #e6e6e8; box-shadow: 0 .5px 1.5px rgba(0,0,0,.4); }
+  .sw.on { background: #0a84ff; }
+  .sw.on::after { left: 12.5px; }
+  .prof { display: flex; align-items: center; gap: 4px; height: 19px; }
+  .prof .c { font-size: 10px; color: rgba(255,255,255,.5); margin-right: 4px; }
+  .foot { display: flex; align-items: center; gap: 8px; font-size: 11px; }
+  .btn { height: 19px; padding: 0 8px; border-radius: 5px; display: flex; align-items: center; background: rgba(255,255,255,.17); box-shadow: inset 0 .5px 0 rgba(255,255,255,.12); }
+  .cb { width: 12px; height: 12px; border-radius: 3px; background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 .5px rgba(255,255,255,.3); }
+</style>
+</head>
+<body>
+<div class="copy">
+  <div class="kicker">Lowgear · macOS menu bar</div>
+  <h1>Dev servers run in <em>low gear.</em></h1>
+  <div class="sub">Rules keep dev servers, watchers and indexers on your Mac’s efficiency cores, along with whatever they start. The performance cores stay free for your work. Quit Lowgear and everything goes back.</div>
+  <div class="legend">
+    <div><span class="sym" style="--m:url(symbols/tortoise.png)"></span><span><b>Send</b> a process to the efficiency cores</span></div>
+    <div><span class="sym" style="--m:url(symbols/hare.png)"></span><span><b>Put it back</b> on all cores</span></div>
+  </div>
+</div>
+
+<div class="screen">
+  <div class="menubar">
+    <div class="mb open"><span class="sym" style="--m:url(symbols/tortoise.fill.png);width:25px"></span><span>3</span></div>
+    <div class="mb"><span class="sym" style="--m:url(symbols/wifi.png);width:18px"></span></div>
+    <div class="mb"><span class="sym" style="--m:url(symbols/switch.2.png);width:15px"></span></div>
+    <div class="mb">Tue 2 Dec&nbsp;&nbsp;9:41</div>
+  </div>
+
+  <div class="panel">
+    <div class="head">
+      <div class="grow"><div class="t">Lowgear</div><div class="s">3 on 4 efficiency cores · 10 performance cores free</div></div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:11px">Pause <span class="sw"></span></div>
+    </div>
+    <div class="hr"></div>
+    <div class="list">
+      <div class="sec">On efficiency cores</div>
+      <div class="row"><div class="l"><div class="n">node <span class="why">Create React App / CRACO</span></div><div class="cmd">node ~/code/acme-shop/no…/.bin/craco start</div></div><div class="cpu">41%</div><div class="act"><span class="sym" style="--m:url(symbols/hare.png)"></span></div></div>
+      <div class="row"><div class="l"><div class="n">node <span class="why">Create React App / CRACO (child)</span></div><div class="cmd">node ~/code/acme-sho…/typescript/worker.js</div></div><div class="cpu">23%</div><div class="act"><span class="sym" style="--m:url(symbols/hare.png)"></span></div></div>
+      <div class="row"><div class="l"><div class="n">node <span class="why">TypeScript watch</span></div><div class="cmd">node ~/code/acme-api/no…/.bin/tsc --watch</div></div><div class="cpu">6%</div><div class="act"><span class="sym" style="--m:url(symbols/hare.png)"></span></div></div>
+    </div>
+    <div class="list">
+      <div class="sec">Your busiest</div>
+      <div class="row"><div class="l"><div class="n">swift-frontend</div><div class="cmd">/Applications/Xcode.a…/bin/swift-frontend</div></div><div class="cpu hot">87%</div><div class="act"><span class="sym" style="--m:url(symbols/tortoise.png)"></span></div></div>
+      <div class="row"><div class="l"><div class="n">node</div><div class="cmd">node ~/code/acme-shop/n…/.bin/jest --watch</div></div><div class="cpu">18%</div><div class="act"><span class="sym" style="--m:url(symbols/tortoise.png)"></span></div></div>
+    </div>
+    <div class="hr"></div>
+    <div class="list">
+      <div class="sec">Profiles</div>
+      <div class="prof">Dev servers <span class="c">5</span><span class="sw on"></span></div>
+      <div class="prof">Indexers <span class="c">2</span><span class="sw on"></span></div>
+    </div>
+    <div class="hr"></div>
+    <div class="foot"><span class="btn">Rules…</span><span class="grow"></span><span class="cb"></span>Open at login<span class="btn">Quit</span></div>
+  </div>
+</div>
+<script type="module">
+  await document.fonts.ready;
+  // the symbols are CSS masks, which document.images does not see: load them so a missing one fails the render
+  const urls = [...new Set([...document.querySelectorAll(".sym")].map((e) => getComputedStyle(e).getPropertyValue("--m").match(/url\((.*)\)/)[1]))];
+  await Promise.all(urls.map((u) => new Promise((ok, no) => { const i = new Image(); i.onload = ok; i.onerror = () => no(new Error(`missing ${u} — run: swift symbols.swift`)); i.src = u; })));
+  const item = document.querySelector(".mb.open").getBoundingClientRect(), screen = document.querySelector(".screen").getBoundingClientRect();
+  document.querySelector(".panel").style.setProperty("--panel-left", `${(item.left + item.width / 2 - screen.left) / 1.75 - 180}px`);   // rects are in card px; the panel is in points
+  const clipped = [...document.querySelectorAll(".cmd, .n, .s")].filter((e) => e.scrollWidth > e.clientWidth + 0.5);
+  const p = document.querySelector(".panel").getBoundingClientRect();
+  if (p.left < screen.left + 8 || p.right > screen.right - 8) throw new Error(`the panel (${p.left}–${p.right}) does not fit the screen (${screen.left}–${screen.right})`);
+  if (clipped.length) throw new Error(`clipped (shorten it as the app would, in the middle): ${clipped.map((e) => e.textContent).join(" | ")}`);
+  window.__ready = true;
+</script>
+</body>
+</html>

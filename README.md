@@ -1,8 +1,12 @@
+<img src="assets/icon-512.png" width="96" alt="Lowgear icon: a tortoise whose shell is a gauge in low gear" align="right">
+
 # Lowgear
 
 A menu bar app for Apple Silicon Macs that keeps long-running background work, like dev servers and code indexers, on the **efficiency cores**. The performance cores stay free for what you're actually doing.
 
 Set it once with rules ("anything running `craco start`", "`gitnexus analyze`") and Lowgear moves matching processes as they appear, plus whatever they start. Quitting Lowgear puts everything back.
+
+![Lowgear: the menu bar panel with a dev server, its worker and a TypeScript watcher on the efficiency cores, the busiest processes below, and the Dev servers and Indexers profiles switched on.](preview.png)
 
 ## Why
 
@@ -18,6 +22,8 @@ Bad fits: anything you're watching, like a build you're waiting for, your editor
   - your busiest processes. The tortoise menu sends one to the efficiency cores now, or adds a rule so it always goes there.
   - profiles you can switch on and off, plus a Pause switch.
 - **Rules window:** profiles of rules. Each rule is a regular expression matched against the command line, process name or path. A rule can include the matched process's children (workers, compilers, helpers), and a profile can apply only on battery. Each rule shows which running processes it matches as you type.
+
+  ![The rules window: profiles on the left, rules with their patterns and live matches on the right.](assets/rules.png)
 - **Starter profiles:**
   - Dev servers: Create React App / CRACO, webpack dev server, Vite, Next.js dev, Storybook
   - Indexers: GitNexus analyze, `tsc --watch`
